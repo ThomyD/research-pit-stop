@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Research Pit Stop</title>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    margin:0;
+    padding:20px;
+    background:#f7f7f7;
+    color:#222;
+}
+
+.card{
+    max-width:500px;
+    margin:auto;
+    background:white;
+    padding:24px;
+    border-radius:16px;
+    box-shadow:0 4px 12px rgba(0,0,0,.08);
+}
+
+h1{
+    color:#b21e35;
+    margin-top:0;
+}
+
+button{
+    width:100%;
+    padding:14px;
+    border:none;
+    border-radius:10px;
+    background:#b21e35;
+    color:white;
+    font-size:16px;
+    cursor:pointer;
+}
+
+textarea{
+    width:100%;
+    padding:10px;
+    border-radius:8px;
+    margin-bottom:12px;
+}
+
+.hidden{
+    display:none;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card" id="screen1">
+    <h1>Research Pit Stop</h1>
+    <p>Making Better Business Decisions with Better Evidence.</p>
+
+    <p>
+    A structured pause between a business problem and a business decision.
+    </p>
+
+    <button onclick="next()">Start Pit Stop</button>
+</div>
+
+<div class="card hidden" id="screen2">
+    <h2>What decision are you trying to make?</h2>
+
+    <textarea id="decision" rows="4"
+    placeholder="Describe your decision..."></textarea>
+
+    <button onclick="showReport()">Continue</button>
+</div>
+
+<div class="card hidden" id="report">
+    <h2>Decision Readiness Report</h2>
+
+    <p><strong>Decision:</strong></p>
+
+    <p id="decisionText"></p>
+
+    <h3>Recommended Next Step</h3>
+
+    <p>TEST</p>
+
+    <p>
+    Gather one additional piece of evidence before committing resources.
+    </p>
+</div>
+
+<script>
+function next(){
+   document.getElementById('screen1').classList.add('hidden');
+   document.getElementById('screen2').classList.remove('hidden');
+}
+
+function showReport(){
+   const decision =
+      document.getElementById('decision').value;
+
+   document.getElementById('screen2').classList.add('hidden');
+
+   document.getElementById('decisionText').innerText =
+      decision;
+
+   document.getElementById('report').classList.remove('hidden');
+}
+</script>
+
+</body>
+</html>
