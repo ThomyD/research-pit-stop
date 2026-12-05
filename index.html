@@ -133,9 +133,32 @@ ul{
 
 .small{
     color:#666;
-    font-size:.95rem;
+
+ font-size:.95rem;
+
 }
 
+.insight-box{
+    margin-top:20px;
+    padding:18px;
+    border-left:6px solid var(--pitstop-red);
+    background:#fff5f5;
+    border-radius:12px;
+}
+
+.insight-title{
+    color:var(--pitstop-red);
+    font-weight:bold;
+    margin-top:0;
+    margin-bottom:10px;
+}
+
+.insight-quote{
+    margin-top:15px;
+    font-size:1.05rem;
+    font-weight:600;
+    color:var(--pitstop-red);
+}
 </style>
 </head>
 
@@ -321,14 +344,25 @@ ul{
 
     <p id="nextStepOutput"></p>
 
-    <h3>Educational Insight</h3>
+    <div class="insight-box">
 
-    <p class="small">
+    <h3 class="insight-title">
+        Educational Insight
+    </h3>
+
+    <p>
         Research Pit Stop helps students evaluate evidence,
         identify assumptions, recognize uncertainty,
         and make more informed decisions before committing
         resources.
     </p>
+
+    <p class="insight-quote">
+        The goal is not faster decisions.<br>
+        The goal is better decisions.
+    </p>
+
+</div>
 
     <button onclick="location.reload()">
         Start New Pit Stop
