@@ -295,14 +295,14 @@ ul{
         <div class="badge" id="badge">
             READY
         </div>
-    </center>
 
-    <h3>Decision</h3>
+<p id="scoreInterpretation" class="small"></p>
+
+</center>
+ 
+    <h3>Decision Under Review</h3>
 
     <p id="decisionOutput"></p>
-<h3>Decision</h3>
-
-<p id="decisionOutput"></p>
 
 <h3>Why This Score Was Assigned</h3>
 
@@ -321,7 +321,7 @@ ul{
 
     <p id="nextStepOutput"></p>
 
-    <h3>Educational Value</h3>
+    <h3>Educational Insight</h3>
 
     <p class="small">
         Research Pit Stop helps students evaluate evidence,
@@ -395,15 +395,40 @@ function generateReport(){
        document.getElementById('compare').value
     );
 
-    score += Math.round(
-      document.getElementById('confidence').value/5
-    );
+let confidence =
+parseInt(document.getElementById('confidence').value);
 
-    score = Math.min(score,100);
+score += Math.round(confidence / 10);
+
+if(confidence < 70 && score > 85){
+    score = 85;
+}
+
+if(confidence < 50 && score > 75){
+    score = 75;
+}
+
+score = Math.min(score,100);
 
     document.getElementById('scoreValue')
     .innerText = score + "%";
+let interpretation = "";
 
+if(score >= 85){
+    interpretation =
+    "Evidence is generally strong and supports forward movement.";
+}
+else if(score >= 70){
+    interpretation =
+    "The decision is promising, but additional validation may be beneficial.";
+}
+else{
+    interpretation =
+    "Important uncertainties remain and additional research is recommended.";
+}
+
+document.getElementById('scoreInterpretation')
+.innerText = interpretation;
     document.getElementById('decisionOutput')
     .innerText =
     document.getElementById('decision').value;
@@ -429,9 +454,6 @@ if(parseInt(document.getElementById('compare').value) > 0){
 else{
     reasons.push("⚠ Comparable examples were not reviewed.");
 }
-
-let confidence =
-parseInt(document.getElementById('confidence').value);
 
 if(confidence >= 70){
     reasons.push("✓ Confidence level is relatively strong.");
