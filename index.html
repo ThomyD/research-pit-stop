@@ -3,110 +3,424 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>Research Pit Stop</title>
 
 <style>
+
+:root{
+    --pitstop-red:#b22234;
+    --light:#f5f6f7;
+    --dark:#1f2937;
+    --success:#198754;
+    --warning:#f59e0b;
+}
+
+*{
+    box-sizing:border-box;
+}
+
 body{
-    font-family: Arial, sans-serif;
     margin:0;
+    background:var(--light);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+    color:var(--dark);
+}
+
+.container{
+    max-width:600px;
+    margin:auto;
     padding:20px;
-    background:#f7f7f7;
-    color:#222;
 }
 
 .card{
-    max-width:500px;
-    margin:auto;
     background:white;
+    border-radius:18px;
     padding:24px;
-    border-radius:16px;
-    box-shadow:0 4px 12px rgba(0,0,0,.08);
-}
-
-h1{
-    color:#b21e35;
-    margin-top:0;
-}
-
-button{
-    width:100%;
-    padding:14px;
-    border:none;
-    border-radius:10px;
-    background:#b21e35;
-    color:white;
-    font-size:16px;
-    cursor:pointer;
-}
-
-textarea{
-    width:100%;
-    padding:10px;
-    border-radius:8px;
-    margin-bottom:12px;
+    margin-top:30px;
+    box-shadow:0 8px 25px rgba(0,0,0,.08);
 }
 
 .hidden{
     display:none;
 }
+
+h1{
+    color:var(--pitstop-red);
+    margin-top:0;
+}
+
+h2{
+    margin-top:0;
+}
+
+.progress{
+    width:100%;
+    height:10px;
+    border-radius:50px;
+    background:#ddd;
+    overflow:hidden;
+    margin-bottom:20px;
+}
+
+.bar{
+    height:100%;
+    background:var(--pitstop-red);
+    width:0%;
+    transition:.3s;
+}
+
+textarea{
+    width:100%;
+    min-height:100px;
+    padding:12px;
+    margin-top:8px;
+    border-radius:10px;
+    border:1px solid #ccc;
+}
+
+button{
+    width:100%;
+    padding:15px;
+    margin-top:15px;
+    border:none;
+    background:var(--pitstop-red);
+    color:white;
+    border-radius:10px;
+    font-size:16px;
+    cursor:pointer;
+}
+
+.option{
+    margin:12px 0;
+    border:1px solid #ddd;
+    border-radius:10px;
+    padding:12px;
+}
+
+.big-choice{
+    width:100%;
+    display:block;
+    background:white;
+    color:#222;
+    border:2px solid #ddd;
+    margin-top:10px;
+}
+
+.big-choice.selected{
+    border:2px solid var(--pitstop-red);
+    background:#fff5f5;
+}
+
+.report-score{
+    font-size:64px;
+    text-align:center;
+    color:var(--pitstop-red);
+    font-weight:bold;
+}
+
+.badge{
+    display:inline-block;
+    background:#efefef;
+    padding:6px 12px;
+    border-radius:20px;
+    margin-top:10px;
+}
+
+ul{
+    padding-left:20px;
+}
+
+.small{
+    color:#666;
+    font-size:.95rem;
+}
+
 </style>
 </head>
 
 <body>
 
+<div class="container">
+
 <div class="card" id="screen1">
     <h1>Research Pit Stop</h1>
-    <p>Making Better Business Decisions with Better Evidence.</p>
+
+    <p><strong>Making Better Business Decisions with Better Evidence</strong></p>
 
     <p>
     A structured pause between a business problem and a business decision.
     </p>
 
-    <button onclick="next()">Start Pit Stop</button>
+    <button onclick="showScreen(2)">
+        Start Pit Stop
+    </button>
+
+    <button onclick="loadExample()">
+        Try Demonstration Case
+    </button>
 </div>
 
 <div class="card hidden" id="screen2">
-    <h2>What decision are you trying to make?</h2>
+    <div class="progress"><div class="bar" style="width:20%"></div></div>
 
-    <textarea id="decision" rows="4"
-    placeholder="Describe your decision..."></textarea>
+    <h2>Define the Decision</h2>
 
-    <button onclick="showReport()">Continue</button>
+    <p>What decision are you trying to make?</p>
+
+    <textarea id="decision"
+        placeholder="Describe the decision..."></textarea>
+
+    <button onclick="showScreen(3)">Next</button>
 </div>
 
-<div class="card hidden" id="report">
+<div class="card hidden" id="screen3">
+    <div class="progress"><div class="bar" style="width:40%"></div></div>
+
+    <h2>Evidence Review</h2>
+
+    <div class="option">
+       <label>
+       Direct Evidence:
+       <select id="direct">
+          <option value="0">No</option>
+          <option value="10">Partly</option>
+          <option value="20">Yes</option>
+       </select>
+       </label>
+    </div>
+
+    <div class="option">
+       <label>
+       Reliable Evidence:
+       <select id="reliable">
+          <option value="0">No</option>
+          <option value="10">Partly</option>
+          <option value="20">Yes</option>
+       </select>
+       </label>
+    </div>
+
+    <div class="option">
+       <label>
+       Comparable Examples:
+       <select id="compare">
+          <option value="0">No</option>
+          <option value="10">Partly</option>
+          <option value="20">Yes</option>
+       </select>
+       </label>
+    </div>
+
+    <button onclick="showScreen(4)">Next</button>
+</div>
+
+<div class="card hidden" id="screen4">
+    <div class="progress"><div class="bar" style="width:60%"></div></div>
+
+    <h2>What Does the Evidence Show?</h2>
+
+    <textarea id="shows1" placeholder="What happened?"></textarea>
+
+    <textarea id="shows2" placeholder="What happened elsewhere?"></textarea>
+
+    <textarea id="shows3" placeholder="What doesn't fit?"></textarea>
+
+    <button onclick="showScreen(5)">Next</button>
+</div>
+
+<div class="card hidden" id="screen5">
+    <div class="progress"><div class="bar" style="width:80%"></div></div>
+
+    <h2>Uncertainty Review</h2>
+
+    <textarea id="missing"
+        placeholder="What information is missing?"></textarea>
+
+    <textarea id="assumptions"
+        placeholder="What assumptions exist?"></textarea>
+
+    <p>
+    Confidence Level:
+    <span id="confidenceLabel">50%</span>
+    </p>
+
+    <input
+      type="range"
+      min="0"
+      max="100"
+      value="50"
+      id="confidence"
+      style="width:100%;"
+      oninput="updateConfidence()">
+
+    <button onclick="showScreen(6)">Next</button>
+</div>
+
+<div class="card hidden" id="screen6">
+    <div class="progress"><div class="bar" style="width:100%"></div></div>
+
+    <h2>Choose Next Step</h2>
+
+    <button class="big-choice" onclick="chooseStep('ACT',this)">
+        ACT
+    </button>
+
+    <button class="big-choice" onclick="chooseStep('TEST',this)">
+        TEST
+    </button>
+
+    <button class="big-choice" onclick="chooseStep('LEARN',this)">
+        LEARN
+    </button>
+
+    <button class="big-choice" onclick="chooseStep('WAIT',this)">
+        WAIT
+    </button>
+
+    <button onclick="generateReport()">
+        Generate Report
+    </button>
+</div>
+
+<div class="card hidden" id="screen7">
+
     <h2>Decision Readiness Report</h2>
 
-    <p><strong>Decision:</strong></p>
+    <div class="report-score" id="scoreValue">
+        0%
+    </div>
 
-    <p id="decisionText"></p>
+    <center>
+        <div class="badge" id="badge">
+            READY
+        </div>
+    </center>
+
+    <h3>Decision</h3>
+
+    <p id="decisionOutput"></p>
+
+    <h3>Strengths</h3>
+
+    <ul>
+        <li>Evidence reviewed</li>
+        <li>Assumptions identified</li>
+        <li>Uncertainty considered</li>
+    </ul>
 
     <h3>Recommended Next Step</h3>
 
-    <p>TEST</p>
+    <p id="nextStepOutput"></p>
 
-    <p>
-    Gather one additional piece of evidence before committing resources.
+    <h3>Educational Value</h3>
+
+    <p class="small">
+        Research Pit Stop helps students evaluate evidence,
+        identify assumptions, recognize uncertainty,
+        and make more informed decisions before committing
+        resources.
     </p>
+
+    <button onclick="location.reload()">
+        Start New Pit Stop
+    </button>
+
+</div>
+
 </div>
 
 <script>
-function next(){
-   document.getElementById('screen1').classList.add('hidden');
-   document.getElementById('screen2').classList.remove('hidden');
+
+let chosenStep = "TEST";
+
+function showScreen(num){
+
+    for(let i=1;i<=7;i++){
+        let screen=document.getElementById('screen'+i);
+        if(screen){
+            screen.classList.add('hidden');
+        }
+    }
+
+    document.getElementById('screen'+num)
+    .classList.remove('hidden');
 }
 
-function showReport(){
-   const decision =
-      document.getElementById('decision').value;
+function loadExample(){
 
-   document.getElementById('screen2').classList.add('hidden');
+    document.getElementById('decision').value =
+    "Should a student launch a coffee cart near campus?";
 
-   document.getElementById('decisionText').innerText =
-      decision;
-
-   document.getElementById('report').classList.remove('hidden');
+    showScreen(2);
 }
+
+function updateConfidence(){
+    document.getElementById('confidenceLabel')
+    .innerText =
+    document.getElementById('confidence').value + "%";
+}
+
+function chooseStep(step,btn){
+
+    chosenStep = step;
+
+    document.querySelectorAll('.big-choice')
+    .forEach(b=>b.classList.remove('selected'));
+
+    btn.classList.add('selected');
+}
+
+function generateReport(){
+
+    let score = 40;
+
+    score += parseInt(
+       document.getElementById('direct').value
+    );
+
+    score += parseInt(
+       document.getElementById('reliable').value
+    );
+
+    score += parseInt(
+       document.getElementById('compare').value
+    );
+
+    score += Math.round(
+      document.getElementById('confidence').value/5
+    );
+
+    score = Math.min(score,100);
+
+    document.getElementById('scoreValue')
+    .innerText = score + "%";
+
+    document.getElementById('decisionOutput')
+    .innerText =
+    document.getElementById('decision').value;
+
+    document.getElementById('nextStepOutput')
+    .innerHTML =
+    "<strong>"+chosenStep+"</strong><br>" +
+    "Proceed using the selected action path.";
+
+    if(score >= 80){
+       document.getElementById('badge').innerText =
+       "READY";
+    }
+    else if(score >= 60){
+       document.getElementById('badge').innerText =
+       "PROCEED WITH CAUTION";
+    }
+    else{
+       document.getElementById('badge').innerText =
+       "GATHER MORE EVIDENCE";
+    }
+
+    showScreen(7);
+}
+
 </script>
 
 </body>
