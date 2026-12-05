@@ -300,6 +300,14 @@ ul{
     <h3>Decision</h3>
 
     <p id="decisionOutput"></p>
+<h3>Decision</h3>
+
+<p id="decisionOutput"></p>
+
+<h3>Why This Score Was Assigned</h3>
+
+<ul id="scoreReasons">
+</ul>
 
     <h3>Strengths</h3>
 
@@ -399,11 +407,65 @@ function generateReport(){
     document.getElementById('decisionOutput')
     .innerText =
     document.getElementById('decision').value;
+let reasons = [];
 
-    document.getElementById('nextStepOutput')
-    .innerHTML =
-    "<strong>"+chosenStep+"</strong><br>" +
-    "Proceed using the selected action path.";
+if(parseInt(document.getElementById('direct').value) > 0){
+    reasons.push("✓ Direct evidence was considered.");
+}
+else{
+    reasons.push("⚠ Direct evidence was not identified.");
+}
+
+if(parseInt(document.getElementById('reliable').value) > 0){
+    reasons.push("✓ Evidence reliability was evaluated.");
+}
+else{
+    reasons.push("⚠ Evidence reliability remains uncertain.");
+}
+
+if(parseInt(document.getElementById('compare').value) > 0){
+    reasons.push("✓ Comparable examples were reviewed.");
+}
+else{
+    reasons.push("⚠ Comparable examples were not reviewed.");
+}
+
+let confidence =
+parseInt(document.getElementById('confidence').value);
+
+if(confidence >= 70){
+    reasons.push("✓ Confidence level is relatively strong.");
+}
+else{
+    reasons.push("⚠ Confidence remains moderate or low.");
+}
+
+document.getElementById('scoreReasons')
+.innerHTML =
+reasons.map(r => "<li>" + r + "</li>").join("");
+    let recommendation = "";
+
+if(chosenStep === "ACT"){
+    recommendation =
+    "Evidence appears sufficiently strong for immediate action. Continue monitoring outcomes.";
+}
+else if(chosenStep === "TEST"){
+    recommendation =
+    "Evidence is promising, but uncertainty remains. Run a small experiment before committing significant resources.";
+}
+else if(chosenStep === "LEARN"){
+    recommendation =
+    "Additional information would strengthen decision quality before moving forward.";
+}
+else{
+    recommendation =
+    "Important uncertainties remain. Consider delaying commitment until additional evidence becomes available.";
+}
+
+document.getElementById('nextStepOutput')
+.innerHTML =
+"<strong>" + chosenStep + "</strong><br>" +
+recommendation;
 
     if(score >= 80){
        document.getElementById('badge').innerText =
