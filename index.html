@@ -262,9 +262,18 @@ ul{
         placeholder="What assumptions exist?"></textarea>
 
     <p>
-    Confidence Level:
-    <span id="confidenceLabel">50%</span>
-    </p>
+
+Confidence Level:
+
+<span id="confidenceLabel">50%</span>
+
+</p>
+
+<p class="small">
+
+Given the evidence available today, how confident are you in this decision?
+
+</p>
 
     <input
       type="range"
@@ -523,11 +532,11 @@ document.getElementById('nextStepOutput')
 "<strong>" + chosenStep + "</strong><br>" +
 recommendation;
 
-    if(score >= 80){
+    if(score >= 90){
        document.getElementById('badge').innerText =
        "READY";
     }
-    else if(score >= 60){
+    else if(score >= 70){
        document.getElementById('badge').innerText =
        "PROCEED WITH CAUTION";
     }
