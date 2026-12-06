@@ -383,7 +383,7 @@ Given the evidence available today, how confident are you in this decision?
 
 <script>
 
-let chosenStep = "TEST";
+let chosenStep = "";
 
 function showScreen(num){
 
@@ -423,7 +423,12 @@ function chooseStep(step,btn){
 }
 
 function generateReport(){
+if(chosenStep === ""){
 
+    alert("Please select ACT, TEST, LEARN, or WAIT before generating your report.");
+
+    return;
+}
     let score = 40;
 
     score += parseInt(
