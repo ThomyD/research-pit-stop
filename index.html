@@ -457,17 +457,28 @@ score = Math.min(score,100);
     .innerText = score + "%";
 let interpretation = "";
 
-if(score >= 85){
-    interpretation =
-    "Evidence is generally strong and supports forward movement.";
+if(score >= 90){
+
+ interpretation =
+
+ "Evidence is generally strong and supports forward movement.";
+
 }
+
 else if(score >= 70){
-    interpretation =
-    "The decision is promising, but additional validation may be beneficial.";
+
+ interpretation =
+
+ "Evidence is promising, but additional validation is recommended before acting.";
+
 }
+
 else{
-    interpretation =
-    "Important uncertainties remain and additional research is recommended.";
+
+ interpretation =
+
+ "Important uncertainties remain and additional research is recommended.";
+
 }
 
 document.getElementById('scoreInterpretation')
